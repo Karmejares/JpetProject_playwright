@@ -12,4 +12,7 @@ test("test", async ({ page }) => {
   await page.locator('input[name="address2"]').click();
   await page.locator('input[name="address2"]').fill("PAPAPA");
   await page.getByRole("button", { name: "Save Account Information" }).click();
+  await expect(page.locator("#jpetstore-content")).toContainText(
+    "Your account has been updated."
+  );
 });
